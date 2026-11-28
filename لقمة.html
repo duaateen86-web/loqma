@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>لقمة</title>
+<meta name="theme-color" content="#344B35">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="لقمة">
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%D9%84%D9%82%D9%85%D8%A9%22%2C%22short_name%22%3A%22%D9%84%D9%82%D9%85%D8%A9%22%2C%22display%22%3A%22standalone%22%2C%22dir%22%3A%22rtl%22%2C%22lang%22%3A%22ar%22%2C%22background_color%22%3A%22%23FFF9F1%22%2C%22theme_color%22%3A%22%23344B35%22%7D">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF9F1;--ol:#344B35;--tc:#C97953;--sg:#DCE6D5;--tx:#2b2b26;--cd:#DCE6D5;--sf:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d241d;--ol:#9fc29f;--tc:#e09a74;--sg:#2c3a2d;--tx:#f1ece2;--cd:#2c3a2d;--sf:#243024}}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--tx);font-family:Cairo,Tahoma,sans-serif}
+#app{max-width:480px;margin:auto;padding:16px 16px 100px}
+h1,h2,h3{color:var(--ol);margin:8px 0}h2{font-size:18px}
+.btn{background:var(--ol);color:var(--bg);border:0;border-radius:16px;padding:14px;font:700 16px Cairo,sans-serif;width:100%;cursor:pointer}
+.btn.t{background:var(--tc);color:#fff}.btn.g{background:transparent;color:var(--ol);border:2px solid var(--ol)}
+input,select{width:100%;padding:12px;border-radius:14px;border:1px solid var(--sg);background:var(--sf);color:var(--tx);font:16px Cairo,sans-serif}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:var(--cd);border-radius:20px;padding:14px;box-shadow:0 4px 12px #0001;cursor:pointer}
+.rc{display:flex;gap:12px;align-items:center;margin:10px 0}.em{font-size:44px;background:var(--sf);border-radius:18px;width:72px;height:72px;display:grid;place-items:center;flex:none}
+.chip{display:inline-block;background:var(--sg);border-radius:20px;padding:6px 12px;margin:4px;font-size:14px;cursor:pointer}
+.chip.on{background:var(--ol);color:var(--bg)}.chip.x{background:var(--tc);color:#fff}
+.bd{display:inline-block;font-size:12px;background:var(--tc);color:#fff;border-radius:10px;padding:2px 8px;margin:2px}
+.bd.ok{background:var(--ol);color:var(--bg)}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--sf);display:flex;justify-content:space-around;padding:8px 0 calc(8px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 12px #0002}
+nav button{background:none;border:0;color:var(--tx);font:12px Cairo,sans-serif;opacity:.6;cursor:pointer}nav button.on{opacity:1;color:var(--tc);font-weight:800}nav b{display:block;font-size:22px}
+.ov{position:fixed;inset:0;background:var(--bg);overflow:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 16px 40px;z-index:5}
+.ov>div{max-width:480px;margin:auto}
+.big{font-size:26px;line-height:1.9;text-align:center;margin:30px 0}
+.have{color:var(--ol);font-weight:700}.miss{color:var(--tc);font-weight:700}
+@keyframes sp{to{transform:rotate(360deg)}}.spin{font-size:80px;text-align:center;animation:sp .6s linear infinite;margin-top:40vh}
+</style></head><body><div id="app"></div><div id="ov"></div>
+<nav id="nav"></nav>
+<script>
+const CATS={"الخضار":["بصل","ثوم","بطاطا","طماطم","باذنجان","جزر","فلفل","ملوخية","كوسا"],"الفواكه":["ليمون","تفاح","موز"],"اللحوم والدجاج":["دجاج","لحم"],"الأسماك":["سمك"],"الألبان والأجبان":["حليب","لبن","جبنة","زبدة","بيض"],"الحبوب والأرز":["أرز","معكرونة","طحين","خبز","شوفان"],"البقوليات":["عدس","حمص"],"التوابل":["بهارات","كمون"],"المواد الأساسية":["ملح","زيت","سكر","طحينة"],"أخرى":[]};
+const R=[
+["مقلوبة","🍚",60,"متوسط","أردني","اقتصادية",["باذنجان","أرز","دجاج","بصل","زيت","ملح"],["اسلقي الدجاج مع البصل والبهارات.","قلّي الباذنجان حتى يحمر.","رتّبي الباذنجان ثم الدجاج في القدر وفوقهم الأرز.","أضيفي مرق الدجاج واتركيها تنضج 25 دقيقة، ثم اقلبيها."]],
+["مجدرة","🥣",40,"سهل","أردني","اقتصادية",["عدس","أرز","بصل","زيت","ملح"],["اسلقي العدس 15 دقيقة.","أضيفي الأرز والملح وكملي الطبخ.","قلّي البصل حتى يصير ذهبي وزيّني فيه الوجه."]],
+["شوربة عدس","🍲",30,"سهل","عربي","اقتصادية",["عدس","بصل","جزر","ثوم","ملح","ليمون"],["قلّي البصل والثوم.","أضيفي العدس والجزر والماء واتركيهم يغلوا 20 دقيقة.","اهرسيها وقدّميها مع الليمون."]],
+["شكشوكة","🍳",20,"سهل","عربي","اقتصادية",["بيض","طماطم","بصل","فلفل","زيت","ملح"],["حمّري البصل والفلفل بالزيت.","أضيفي الطماطم حتى تتحول لصلصة.","اكسري البيض فوقها وغطّيها 5 دقائق."]],
+["صينية بطاطا بالدجاج","🍗",60,"سهل","أردني","متوسطة",["بطاطا","دجاج","بصل","ثوم","زيت","ملح"],["تبّلي الدجاج.","رتّبي البطاطا والبصل بالصينية والدجاج فوقها.","ادخليها الفرن 200° لمدة 45 دقيقة."]],
+["معكرونة بالصلصة","🍝",20,"سهل","إيطالي","اقتصادية",["معكرونة","طماطم","ثوم","زيت","ملح"],["اسلقي المعكرونة.","حضّري الصلصة من الثوم والطماطم.","اخلطي وقدّمي."]],
+["كفتة بالطحينة","🥘",50,"متوسط","أردني","متوسطة",["لحم","بصل","بطاطا","طحينة","ليمون","ملح"],["شكّلي الكفتة من اللحم والبصل.","رتّبيها مع البطاطا بالصينية.","اسكبي الطحينة والليمون وادخليها الفرن 25 دقيقة."]],
+["فتة حمص","🥙",25,"سهل","أردني","اقتصادية",["حمص","خبز","لبن","طحينة","ثوم","زيت"],["حمّصي الخبز بالفرن.","رتّبي الخبز ثم الحمص.","اسكبي اللبن والطحينة والثوم وزيّنيها بالزيت."]],
+["بان كيك","🥞",20,"سهل","عالمي","اقتصادية",["طحين","بيض","حليب","سكر","زبدة"],["اخلطي الطحين والبيض والحليب والسكر.","اسكبي مغرفة على مقلاة مدهونة بالزبدة.","اقلبيها عند ظهور الفقاعات."]],
+["كيك","🍰",50,"متوسط","عالمي","متوسطة",["طحين","بيض","سكر","حليب","زيت"],["اخفقي البيض والسكر.","أضيفي باقي المكونات.","اخبزيها 35 دقيقة على 180°."]],
+["أومليت بالجبنة","🧀",10,"سهل","عالمي","اقتصادية",["بيض","جبنة","ملح","زبدة"],["اخفقي البيض مع الملح.","اسكبيه بالزبدة الساخنة.","أضيفي الجبنة واطويه."]],
+["ملوخية بالدجاج","🥬",45,"متوسط","أردني","متوسطة",["ملوخية","دجاج","ثوم","أرز","ملح"],["اسلقي الدجاج واحتفظي بالمرق.","أضيفي الملوخية للمرق وكملي 10 دقائق.","قلّي الثوم وأضيفيه، وقدّميها مع الأرز."]],
+["كبسة دجاج","🍛",70,"متوسط","عربي","متوسطة",["أرز","دجاج","بصل","طماطم","ثوم","بهارات"],["حمّري الدجاج مع البصل والبهارات.","أضيفي الطماطم والماء.","ضيفي الأرز وانضجيه على نار هادئة 25 دقيقة."]],
+["سمك مقلي","🐟",30,"سهل","عربي","مرتفعة",["سمك","ليمون","طحين","زيت","ملح"],["تبّلي السمك بالملح والليمون.","قلّبيه بالطحين.","قلّيه في الزيت الساخن حتى يحمر."]]];
+let S=JSON.parse(localStorage.getItem("lq")||"{}");
+S.k=S.k||[];S.f=S.f||[];S.x=S.x||[];let tab="home",q="",flt={};
+try{}catch(e){}
+const sv=()=>{try{localStorage.setItem("lq",JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const have=()=>new Set(S.k.map(i=>i.n));
+function info(i){const h=have(),m=R[i][6].filter(x=>!h.has(x));return{m,p:Math.round(100*(R[i][6].length-m.length)/R[i][6].length)}}
+function ranked(){return R.map((r,i)=>({i,...info(i)})).filter(o=>!R[o.i][6].some(x=>S.x.includes(x))).filter(o=>!flt.t||R[o.i][2]<=flt.t).filter(o=>!flt.only||!o.m.length).sort((a,b)=>a.m.length-b.m.length||R[a.i][2]-R[b.i][2])}
+function badges(o){const r=R[o.i];let b="";b+=o.m.length==0?'<span class="bd ok">كل المكونات متوفرة</span>':o.m.length==1?'<span class="bd">ينقصك مكون واحد</span>':"";if(r[5]=="اقتصادية")b+='<span class="bd">طبخة اقتصادية</span>';if(r[2]<=20)b+='<span class="bd">جاهزة خلال 20 دقيقة</span>';return b}
+function rc(o){const r=R[o.i];return`<div class="card rc" onclick="det(${o.i})"><div class="em">${r[1]}</div><div><b>${r[0]}</b><div style="font-size:13px">⏱ ${r[2]} د · ${r[3]} · ${r[4]} · تطابق ${o.p}%</div>${badges(o)}</div></div>`}
+function pick(){const l=ranked().slice(0,5);if(!l.length)return alert("ما في طبخات مناسبة، جرّبي تضيفي مكونات");$("ov").innerHTML='<div class="ov"><div class="spin">🍳</div></div>';setTimeout(()=>det(l[Math.floor(Math.random()*l.length)].i),1200)}
+function render(){
+ $("nav").innerHTML=[["home","🏠","الرئيسية"],["kitchen","🧺","مطبخي"],["rec","📖","الوصفات"],["fav","❤️","المفضلة"],["me","👤","حسابي"]].map(t=>`<button class="${tab==t[0]?"on":""}" onclick="tab='${t[0]}';render()"><b>${t[1]}</b>${t[2]}</button>`).join("");
+ let h="";
+ if(tab=="home"){const r=ranked();h=`<h1>🥘 لقمة</h1><h2 style="font-size:24px">شو نطبخ اليوم؟</h2><p>خلينا نكتشف طبخة من الموجود عندك.</p>
+ <button class="btn t" onclick="pick()">اختار لي طبخة</button><br><br>
+ <input placeholder="🔍 ابحث عن مكوّن وأضفه" onkeydown="if(event.key=='Enter'&&this.value){add(this.value);this.value=''}">
+ <div class="grid" style="margin:14px 0"><div class="card" onclick="flt={only:1};tab='rec';render()">🧺 من الموجود عندي</div><div class="card" onclick="flt={t:20};tab='rec';render()">⚡ طبخات سريعة</div><div class="card" onclick="flt={};tab='rec';render()">💰 طبخات اقتصادية</div><div class="card" onclick="pick()">🎲 اختيار عشوائي</div></div>
+ <h2>اقتراحات اليوم</h2>${r.slice(0,3).map(rc).join("")}<h2>طبخات قد تعجبك</h2>${r.slice(3,6).map(rc).join("")}`}
+ if(tab=="kitchen"){h=`<h2>🧺 مطبخي</h2><div class="grid"><input id="ni" placeholder="اسم المكوّن"><input id="nq" placeholder="الكمية (مثلاً 2 كغ)"></div><br><button class="btn" onclick="add($('ni').value,$('nq').value)">+ إضافة مكوّن</button>
+ <div>${S.k.map(i=>`<span class="chip on" onclick="rm('${i.n}')">${i.n}${i.q?" · "+i.q:""} ✕</span>`).join("")||"<p>مطبخك فاضي، اختاري من القوائم:</p>"}</div>
+ ${Object.entries(CATS).filter(c=>c[1].length).map(([c,l])=>`<h3>${c}</h3>${l.map(x=>`<span class="chip" onclick="add('${x}')">${x}</span>`).join("")}`).join("")}
+ <br><button class="btn t" onclick="flt={only:0};tab='rec';render()">اقترح لي طبخة</button>`}
+ if(tab=="rec"){h=`<h2>📖 الوصفات المقترحة</h2><div>${[[15],[30],[45],[60]].map(t=>`<span class="chip ${flt.t==t[0]?"on":""}" onclick="flt.t=flt.t==${t[0]}?0:${t[0]};render()">≤ ${t[0]} د</span>`).join("")}<span class="chip ${flt.only?"on":""}" onclick="flt.only=!flt.only;render()">الموجود فقط</span></div>
+ <p style="font-size:13px">استبعاد مكوّن (اضغطي):</p><div>${["دجاج","لحم","بيض","سمك","حليب"].map(x=>`<span class="chip ${S.x.includes(x)?"x":""}" onclick="ex('${x}')">${x}</span>`).join("")}</div>
+ ${ranked().map(rc).join("")||"<p>لا نتائج</p>"}<button class="btn g" onclick="pick()">اقترح طبخة أخرى 🎲</button>`}
+ if(tab=="fav"){h=`<h2>❤️ المفضلة</h2><input placeholder="🔍 بحث" oninput="q=this.value;render()" value="${q}">${S.f.filter(i=>R[i][0].includes(q)).map(i=>rc({i,...info(i)})).join("")||"<p>ما في وصفات محفوظة بعد.</p>"}`}
+ if(tab=="me"){h=`<h2>👤 حسابي</h2><div class="card">مطبخك: ${S.k.length} مكوّن<br>المفضلة: ${S.f.length}</div><br><button class="btn g" onclick="if(confirm('مسح كل البيانات؟')){S={k:[],f:[],x:[]};sv();render()}">مسح بياناتي</button>`}
+ $("app").innerHTML=h}
+function add(n,qt){n=(n||"").trim();if(!n||have().has(n))return;S.k.push({n,q:qt||""});sv();render()}
+function rm(n){S.k=S.k.filter(i=>i.n!=n);sv();render()}
+function ex(x){S.x=S.x.includes(x)?S.x.filter(y=>y!=x):[...S.x,x];sv();render()}
+function fv(i){S.f=S.f.includes(i)?S.f.filter(y=>y!=i):[...S.f,i];sv();det(i);}
+function det(i){const r=R[i],h=have(),o=info(i);
+ $("ov").innerHTML=`<div class="ov"><div><button class="btn g" style="width:auto;padding:8px 16px" onclick="cl()">→ رجوع</button><div class="em" style="width:100%;height:160px;font-size:90px;margin:12px 0">${r[1]}</div><h1>${r[0]}</h1><p>⏱ ${r[2]} د · ${r[3]} · ${r[4]} · 👥 4 أشخاص</p>
+ <h2>المكونات</h2>${r[6].map(x=>`<div class="${h.has(x)?"have":"miss"}">${h.has(x)?"✔":"✚"} ${x}${h.has(x)?"":" (ناقص)"}</div>`).join("")}
+ <h2>الخطوات</h2>${r[7].map((s,n)=>`<p>${n+1}. ${s}</p>`).join("")}
+ <p>💡 نصيحة: جرّبي استبدال الدجاج باللحم أو العكس حسب المتوفر.</p>
+ <button class="btn t" onclick="cook(${i},0)">ابدأ وضع الطبخ 👩‍🍳</button><br><br><div class="grid"><button class="btn g" onclick="fv(${i})">${S.f.includes(i)?"💔 إزالة":"❤️ للمفضلة"}</button><button class="btn g" onclick="sh(${i})">مشاركة</button></div>
+ ${o.m.length?`<br><button class="btn g" onclick="sh(${i},1)">🛒 شاركي قائمة التسوق</button>`:""}</div></div>`}
+function cl(){$("ov").innerHTML="";clearInterval(T);render()}
+function sh(i,s){const r=R[i],t=s?"قائمة التسوق: "+info(i).m.join("، "):`${r[0]}\nالمكونات: ${r[6].join("، ")}\n`+r[7].map((x,n)=>`${n+1}. ${x}`).join("\n");if(navigator.share)navigator.share({text:t}).catch(()=>{});else{try{navigator.clipboard.writeText(t)}catch(e){}alert("تم نسخ النص")}}
+let T;
+function cook(i,n){const r=R[i];clearInterval(T);
+ $("ov").innerHTML=`<div class="ov"><div><button class="btn g" style="width:auto;padding:8px 16px" onclick="det(${i})">✕ خروج</button><p style="text-align:center">خطوة ${n+1} من ${r[7].length}</p><div class="big">${r[7][n]}</div><p style="text-align:center;font-size:13px">المكونات: ${r[6].join("، ")}</p><div id="tm" class="big" style="margin:10px"></div><button class="btn g" onclick="tmr()">⏲ مؤقت 5 دقائق</button><br><br><div class="grid"><button class="btn" ${n==0?"disabled":""} onclick="cook(${i},${n-1})">السابق</button><button class="btn t" onclick="${n==r[7].length-1?`det(${i})`:`cook(${i},${n+1})`}">${n==r[7].length-1?"تم! بالهنا 🎉":"التالي"}</button></div></div></div>`}
+function tmr(){let s=300;clearInterval(T);T=setInterval(()=>{const e=$("tm");if(!e)return clearInterval(T);e.textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0");if(--s<0){clearInterval(T);e.textContent="⏰ انتهى الوقت"}},1000)}
+render();
+</script></body></html>
